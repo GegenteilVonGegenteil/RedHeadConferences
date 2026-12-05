@@ -48,6 +48,8 @@ const {
         <p v-if="filteredSessions.length === 0">
             Keine Sessions mit dieser Auswahl gefunden.
         </p>
+        
+        <h2 class="sr-only">Session-Übersicht</h2>
 
         <ul class="session-list">
             <li
