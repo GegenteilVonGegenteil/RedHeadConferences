@@ -40,15 +40,17 @@ const {
             @reset="resetFilters"
         />
 
-        <p aria-live="polite">
-            {{ filteredSessions.length }} von
-            {{ sessions.length }} Sessions
-        </p>
+        <div role="status" aria-atomic="true">
+            <p>
+                {{ filteredSessions.length }} von
+                {{ sessions.length }} Sessions
+            </p>
 
-        <p v-if="filteredSessions.length === 0">
-            Keine Sessions mit dieser Auswahl gefunden.
-        </p>
-        
+            <p v-if="filteredSessions.length === 0">
+                Keine Sessions mit dieser Auswahl gefunden.
+            </p>
+        </div>
+
         <h2 class="sr-only">Session-Übersicht</h2>
 
         <ul class="session-list">
