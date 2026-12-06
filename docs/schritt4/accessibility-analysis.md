@@ -2,9 +2,9 @@
 
 ## Allgemeines
 
-Im Zuge der Projektarbeit Schritt 4 wurde gemeinsam entschieden, die Barrierefreiheit unserer Website Redhead Conferences zu verbessern.
+In Schritt 4 wurde gemeinsam entschieden, die Barrierefreiheit unserer Website Redhead Conferences zu verbessern.
 
-Die Analyse und die darauffolgenden Tests wurden auf einem MacBook mithilfe von Google Chrome, VoiceOver und der Tastatur ausgeführt. Die Erarbeitung der Lösungsansätze erfolgte mit Unterstützung von ChatGPT. Die Codeänderungen wurden von mir selbst in Visual Studio Code vorgenommen und nach der jeweiligen Implementierung getestet.
+Die Analyse und die darauffolgenden Tests wurden auf einem MacBook mithilfe von Google Chrome, VoiceOver und der Tastatur ausgeführt. Die Erarbeitung der Lösungsansätze erfolgte mit Unterstützung von ChatGPT. Die Codeänderungen wurden selbstständig in Visual Studio Code implemtiert, ChatGPT hat zu diesem Projektordner keinen Zugriff. Die jeweiligen Implementierung wurden anschließend getestet.
 
 ## Ausgangssituation
 
@@ -12,11 +12,11 @@ Die Analyse und die darauffolgenden Tests wurden auf einem MacBook mithilfe von 
 
 Vor der Implementierung wurde die Startseite mithilfe von Lighthouse analysiert. Hierbei wurde im Bereich Accessibility ein Wert von 95 von 100 Punkten erreicht. Als Verbesserungsvorschlag wurde ein nicht ausreichender Kontrast zwischen Hintergrund- und Vordergrundfarben angegeben.
 
-![Lighthouse Analyse vor der Implementierung](assets/01-vorher-accessibility.webp)
+![Lighthouseanalyse vor der Implementierung](assets/01-vorher-accessibility.webp)
 
 ### Tastatur-Navigation
 
-Bereits vor der Implementierung konnten sämtliche Navigationslinks und Filter mithilfe der Tastatur bedient werden. Auch das Öffnen, Abspeichern und Entfernen von Sessions war möglich. Beim Navigieren konnten keine Tastaturfallen festgestellt werden.
+Bereits vor der Implementierung konnten sämtliche Navigationslinks und Filter mithilfe der Tastatur bedient werden. Das Öffnen, Abspeichern und Entfernen von Sessions war ebenfalls möglich. Beim Navigieren konnten keine Tastaturfallen festgestellt werden.
 
 ### VoiceOver
 
@@ -26,41 +26,9 @@ Bei der eigenständig durchgeführten VoiceOver Analyse konnten vor allem folgen
 - Im VoiceOver Menü wurde bei jedem Sessionlink ausschließlich "Zur Session" ausgesprochen.
 - Beim Anwählen von `Mein Programm` wurde nicht bekannt gegeben, ob bzw. wie viele Sessions abgespeichert sind.
 
-Die ausführliche Analyse der Ausgangssituation befindet sich unter [VoiceOver Analyse](voiceover-analysis.md).
+Die ausführliche Analyse der Ausgangssituation ist unter [VoiceOver Analyse](voiceover-analysis.md) einsehbar.
 
 ## Implementierung
-
-### Aussagekräftige Sessionlinks
-
-In der Komponente `SessionCard.vue` wurde dem bereits vorhandenen `NuxtLink` ein dynamisches `aria-label` hinzugefügt.
-
-```vue
-:aria-label="`Zur Session: ${session.title}`"
-```
-
-Somit bleibt der sichtbare Text auf der Website unverändert, während für die Sprachausgabe zusätzlich der jeweilige Sessiontitel zur Verfügung steht.
-
-Beim erneuten Test mithilfe des VoiceOver Menüs wurden die einzelnen Sessiontitel erfolgreich ausgesprochen. Dadurch kann bereits im Auswahlmenü zwischen den unterschiedlichen Sessions unterschieden werden, ohne jedem einzelnen Link folgen zu müssen.
-
-![VoiceOver Menü mit Sessiontiteln](assets/02-nachher-session-links.webp)
-
-### Filterauswahl und dynamische Ergebnisanzahl
-
-Bei der Überprüfung von `SessionFilters.vue` konnte festgestellt werden, dass bereits native Select-Elemente mit den dazugehörigen Beschriftungen vorhanden waren. Diese mussten daher nicht verändert werden.
-
-In `app/pages/sessions/index.vue` wurde die dynamische Ergebnisanzahl mithilfe von `aria-live="polite"` für die Sprachausgabe zugänglich gemacht.
-
-Beim Test wurden unterschiedliche Kombinationen aus Track, Konferenztag und Level ausgewählt. Auch eine Kombination, bei der keine Sessions zur Verfügung standen, wurde getestet.
-
-VoiceOver gab hierbei "0 von 20 Sessions. Keine Sessions mit dieser Auswahl gefunden." bekannt.
-
-![Sprachausgabe der Filterergebnisse](assets/03-nachher-auswahl-sessions.webp)
-
-### Sichtbarkeit des Tastaturfokus
-
-In `main.css` waren bereits `:focus-visible` Eigenschaften für Links, Buttons und Select-Elemente vorhanden. Der Tastaturfokus wird durch eine Umrandung mit einer Breite von 3 Pixeln und einem Abstand von 4 Pixeln dargestellt.
-
-Auch die CSS-Klasse `sr-only` war bereits vorhanden und konnte für die weiteren Accessibility-Verbesserungen verwendet werden. Änderungen an diesen CSS-Eigenschaften waren daher nicht notwendig.
 
 ### Überschriftenstruktur
 
@@ -74,9 +42,39 @@ Die zusätzliche Überschrift "Session-Übersicht" wird mithilfe der CSS-Klasse 
 
 Beim Test mithilfe des VoiceOver Menüs wurden die einzelnen Überschriften inklusive ihrer jeweiligen Ebene erkannt.
 
-![Überschriftenstruktur im VoiceOver Menü](assets/04-nachher-überschriftenstruktur.webp)
+![Verständliche Überschriftenstruktur](assets/02-nachher-überschriftenstruktur.png)
 
-Zwischenzeitlich stand im VoiceOver Menü ausschließlich die Option `Fenster-Spots` zur Verfügung. Da dieses Verhalten auch auf einer anderen Website in Safari festgestellt werden konnte, war nicht eindeutig nachvollziehbar, ob die Ursache mit unserer Website zusammenhängt.
+### Aussagekräftige Sessionlinks
+
+In der Komponente `SessionCard.vue` wurde dem bereits vorhandenen `NuxtLink` ein dynamisches `aria-label` hinzugefügt.
+
+```vue
+:aria-label="`Zur Session: ${session.title}`"
+```
+
+Somit bleibt der sichtbare Text auf der Website unverändert, während für die Sprachausgabe zusätzlich der jeweilige Sessiontitel zur Verfügung steht.
+
+Beim erneuten Test mithilfe des VoiceOver Menüs wurden die einzelnen Sessiontitel erfolgreich ausgesprochen. Dadurch kann bereits im Auswahlmenü zwischen den unterschiedlichen Sessions unterschieden werden, ohne jedem einzelnen Link folgen zu müssen.
+
+![VoiceOver Menü mit Sessiontiteln](assets/03-nachher-session-links.png)
+
+### Filterauswahl und dynamische Ergebnisanzahl
+
+Bei der Überprüfung von `SessionFilters.vue` konnte festgestellt werden, dass bereits native Select-Elemente mit den dazugehörigen Beschriftungen vorhanden waren. Diese mussten daher nicht verändert werden.
+
+In `app/pages/sessions/index.vue` wurde die dynamische Ergebnisanzahl mithilfe von `aria-live="polite"` für die Sprachausgabe zugänglich gemacht.
+
+Beim Test wurden unterschiedliche Kombinationen aus Track, Konferenztag und Level ausgewählt. Auch eine Kombination, bei der keine Sessions zur Verfügung standen, wurde getestet.
+
+VoiceOver gab hierbei "0 von 20 Sessions. Keine Sessions mit dieser Auswahl gefunden." bekannt.
+
+![Sprachausgabe der Filterergebnisse](assets/04-nachher-auswahl-sessions.png)
+
+### Sichtbarkeit des Tastaturfokus
+
+In `main.css` waren bereits `:focus-visible` Eigenschaften für Links, Buttons und Select-Elemente vorhanden. Der Tastaturfokus wird durch eine Umrandung mit einer Breite von 3 Pixeln und einem Abstand von 4 Pixeln dargestellt.
+
+Auch die CSS-Klasse `sr-only` war bereits vorhanden und konnte für die weiteren Accessibility-Verbesserungen verwendet werden. Änderungen an diesen CSS-Eigenschaften waren daher nicht notwendig.
 
 ### Dynamische Statusmeldungen unter Mein Programm
 
@@ -84,7 +82,7 @@ In `mein-programm.vue` wurde die berechnete Eigenschaft `programStatus` implemen
 
 - "Du hast noch keine Sessions gespeichert."
 - "Du hast eine Session gespeichert."
-- "Du hast X Sessions gespeichert."
+- "Du hast N Sessions gespeichert."
 
 Hierbei wird auch der Hydration-Status berücksichtigt, damit die Meldung erst nach dem Laden der lokal abgespeicherten Daten ausgegeben wird.
 
@@ -105,7 +103,7 @@ In `mein-programm.vue` wird mithilfe eines Watchers überprüft, ob sich der Hyd
 
 Beim erneuten Test wurde die Anzahl der abgespeicherten Sessions beim Anwählen von `Mein Programm` erfolgreich ausgesprochen.
 
-![Sprachausgabe der Anzahl abgespeicherter Sessions](assets/05-nachher-auswahl-mein-programm.webp)
+![Sprachausgabe der Anzahl abgespeicherter Sessions](assets/05-nachher-auswahl-mein-programm.png)
 
 Beim Entfernen einzelner Sessions wurde die aktualisierte Anzahl allerdings weiterhin nicht zuverlässig ausgesprochen.
 
@@ -113,7 +111,7 @@ Um die Ursache hierfür herauszufinden, wurde die zentrale Live-Region zwischenz
 
 Bei einem weiteren Test mit einem Button, welcher nach der Betätigung weiterhin vorhanden war, funktionierte die Sprachausgabe. Daraus ergab sich die Vermutung, dass das Problem mit dem Verlust des Tastaturfokus zusammenhängt.
 
-### Fokusmanagement beim Entfernen von Sessions
+#### Fokusmanagement beim Entfernen von Sessions
 
 Beim Entfernen einer Session unter `Mein Programm` wird die gesamte Sessionkarte aus der Übersicht entfernt. Dadurch ist auch der aktuell fokussierte Button nicht mehr vorhanden.
 
@@ -137,15 +135,15 @@ Beim erneuten Test funktionierte sowohl das Fokusmanagement als auch die Spracha
 
 ### Doppelte Sprachausgaben
 
-Bei weiteren Tests konnte festgestellt werden, dass der Leerzustand nach dem Entfernen der letzten Session teilweise doppelt ausgesprochen wurde.
+Bei weiteren Tests konnte festgestellt werden, dass der Leerzustand nach dem Entfernen der letzten Session aus `Mein Programm` teilweise doppelt ausgesprochen wurde.
 
 Aus diesem Grund wurde eine zusätzliche Überprüfung implementiert. Wenn sich der Tastaturfokus bereits auf der Statusmeldung befindet, wird diese nicht zusätzlich über die zentrale Live-Region bekannt gegeben.
 
-Beim Anwählen von `Mein Programm` ohne abgespeicherte Sessions kam es allerdings weiterhin teilweise zu doppelten Sprachausgaben.
+Beim Anwählen von `Mein Programm` ohne abgespeicherte Sessions kam es allerdings zeitweise weiterhin zu doppelten Sprachausgaben.
 
 Mithilfe unterschiedlicher Textzusätze wurde überprüft, von welchen Stellen des Codes die jeweiligen Sprachausgaben stammen. Hierbei konnte festgestellt werden, dass sowohl der sichtbare Text als auch die zentrale Live-Region ausgesprochen werden können.
 
-Ein weiterer Lösungsansatz war, die erstmalige Statusmeldung beim Anwählen der Seite ohne abgespeicherte Sessions zu unterdrücken. Dadurch wurde allerdings teilweise überhaupt keine Information bezüglich des Leerzustands ausgesprochen.
+Ein weiterer Lösungsansatz war, die erstmalige Statusmeldung beim Anwählen der Seite ohne abgespeicherte Sessions zu unterdrücken. Dadurch wurde teilweise überhaupt keine Information bezüglich des Leerzustands ausgesprochen.
 
 Diese Änderung wurde daher wieder rückgängig gemacht.
 
@@ -153,9 +151,9 @@ Diese Änderung wurde daher wieder rückgängig gemacht.
 
 Da beim Wechsel zwischen den einzelnen Seiten ursprünglich keine ausreichenden Informationen bezüglich der neu angezeigten Webinhalte ausgesprochen wurden, wurde in `app.vue` ein zentrales Fokusmanagement implementiert.
 
-Nach einem Seitenwechsel wird die Hauptüberschrift innerhalb des Seiteninhalts ermittelt, mithilfe von `tabindex="-1"` programmatisch fokussierbar gemacht und anschließend der Tastaturfokus auf diese gesetzt.
+Nach einem Seitenwechsel wird die Hauptüberschrift innerhalb des Seiteninhalts ermittelt, mithilfe von `tabindex="-1"` programmatisch fokussierbar gemacht und anschließend der Tastaturfokus darauf gelenkt.
 
-Beim ersten Test wurden die Hauptüberschriften aller Seiten erfolgreich ausgesprochen. Allerdings funktionierten die dynamischen Statusmeldungen nicht wie erwartet.
+Beim ersten Test wurden die Hauptüberschriften aller Seiten erfolgreich ausgesprochen. Allerdings funktionierten die dynamischen Statusmeldungen noch nicht wie gewünscht.
 
 Aus diesem Grund wurde ein weiterer Regressionstest durchgeführt, um zu überprüfen, ob die bereits zuvor implementierten Funktionen durch das zentrale Fokusmanagement beeinträchtigt wurden.
 
@@ -235,11 +233,11 @@ Die bereits vorhandenen Bestandteile in `main.css`, `SessionFilters.vue`, `MyPro
 
 ## Bekannte Einschränkungen
 
-Beim Anwählen von `Mein Programm` kann es weiterhin teilweise zu doppelten Sprachausgaben kommen. Da bei einem weiteren Lösungsansatz teilweise überhaupt keine Informationen mehr ausgesprochen wurden, wurde entschieden, die derzeitige Implementierung beizubehalten.
+Beim Anwählen von `Mein Programm` kann es weiterhin zu doppelten Sprachausgaben kommen. Da bei einem anderen Lösungsansatz teilweise überhaupt keine Informationen mehr ausgesprochen wurden, wurde entschieden, die derzeitige Implementierung beizubehalten.
 
-Der bei der Lighthouse Analyse festgestellte unzureichende Farbkontrast sowie die Aussprache von englischen Begriffen mit einem starken deutschen Akzent wurden nicht weiter bearbeitet.
+Der bei der Lighthouseanalyse festgestellte unzureichende Farbkontrast, sowie die Aussprache von englischen Begriffen mit einem starken deutschen Akzent wurden nicht weiter bearbeitet.
 
-Ein erneuter Lighthouse Wert liegt nicht vor. Die ausführlichen manuellen Tests beschränken sich auf Google Chrome und VoiceOver unter macOS.
+Ein erneuter Lighthousewert liegt nicht vor. Die ausführlichen manuellen Tests beschränken sich auf Google Chrome und VoiceOver unter macOS.
 
 ## Fazit
 
@@ -249,4 +247,4 @@ Bei der Implementierung konnte festgestellt werden, dass nicht alle von ChatGPT 
 
 Bei den abschließenden manuellen Tests konnten insgesamt 26 von 27 Prüfkriterien vollständig und ein Prüfkriterium teilweise erfüllt werden. Dies stellt allerdings keine vollständige Überprüfung aller WCAG-Kriterien dar.
 
-Die verwendeten AI-Prompts sowie die übernommenen und abgelehnten Lösungsansätze werden im [AI-LOG](AI-LOG-Knotek.md) dokumentiert.
+Die verwendeten AI-Prompts sowie die übernommenen und abgelehnten Lösungsansätze wurden im [AI-LOG](AI-LOG-Knotek.md) dokumentiert.
