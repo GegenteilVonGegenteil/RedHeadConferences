@@ -17,7 +17,10 @@
 
       <p> {{session.level}} </p>
 
-      <NuxtLink :to="`/sessions/${session.id}`">
+      <NuxtLink
+        :to="`/sessions/${session.id}`"
+        :aria-label="`Zur Session: ${session.title}`"
+      >
         Zur Session
       </NuxtLink>
     </div>
