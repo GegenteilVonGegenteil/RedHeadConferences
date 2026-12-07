@@ -1,7 +1,7 @@
 import conferenceData from './app/data/conference-data.json';
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/fonts', '@vite-pwa/nuxt'],
+  modules: ['@nuxt/fonts', '@vite-pwa/nuxt', '@nuxt/eslint'],
 
   css: [
     '~/assets/css/design-tokens.css',
