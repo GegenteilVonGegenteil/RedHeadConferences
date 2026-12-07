@@ -1,4 +1,4 @@
-import { ref, watch } from 'vue'
+import {watch } from 'vue'
 
 export function useLocalStorage<T>(key :string, initialValue :T) {
     // was gespeichert wird und ob es hydrated ist, "stored"/"hydrated" mit key, um sicher zu stellen das es keinen clash mit anderen States gibt
@@ -13,7 +13,7 @@ export function useLocalStorage<T>(key :string, initialValue :T) {
             const stored = localStorage.getItem(key);
             if (stored !== null) value.value = JSON.parse(stored);
         } catch (e) {
-            alert(key + 'konnte nicht aus LocalStorage geladen werden.');
+            alert(key + 'konnte nicht aus LocalStorage geladen werden.' + e);
         }
 
         isHydrated.value = true;
@@ -24,7 +24,7 @@ export function useLocalStorage<T>(key :string, initialValue :T) {
         try {
             localStorage.setItem(key, JSON.stringify(newValue));
         } catch (e) {
-            alert(newValue + 'konnte nicht zu LocalStorage hinzugefügt werden.');
+            alert(newValue + 'konnte nicht zu LocalStorage hinzugefügt werden.' + e);
         }
     }, { deep: true });
 
