@@ -1,10 +1,10 @@
 <script setup lang="ts">
-  const { theme } = useTheme();
+const { theme } = useTheme();
 </script>
 
 <template>
   <ClientOnly>
-    <select name="theme" id="themes" aria-label="Theme Toggle" v-model="theme">
+    <select id="themes" v-model="theme" name="theme" aria-label="Theme Toggle">
       <option value="light">Light</option>
       <option value="dark">Dark</option>
     </select>

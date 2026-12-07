@@ -8,7 +8,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "prepare": "husky",
+    "prepare": "cd .. && husky redheadconferences/.husky",
     "lint": "eslint --ext .ts,.vue .",
     "lint:fix": "eslint --ext .ts,.vue . --fix",
     "type-check": "vue-tsc --noEmit"
@@ -28,5 +28,8 @@
     "lint-staged": "^17.7.0",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.4.0"
+  },
+  "lint-staged": {
+    "*.{js,mjs,ts,vue}": "eslint --fix"
   }
 }
