@@ -12,7 +12,7 @@ Die Analyse und die darauffolgenden Tests wurden auf einem MacBook mithilfe von 
 
 Vor der Implementierung wurde die Startseite mithilfe von Lighthouse analysiert. Hierbei wurde im Bereich Accessibility ein Wert von 95 von 100 Punkten erreicht. Als Verbesserungsvorschlag wurde ein nicht ausreichender Kontrast zwischen Hintergrund- und Vordergrundfarben angegeben.
 
-![Lighthouseanalyse vor der Implementierung](assets/01-vorher-accessibility.webp)
+![Lighthouseanalyse vor der Implementierung](assets/01-vorher-accessibility.png)
 
 ### Tastatur-Navigation
 
